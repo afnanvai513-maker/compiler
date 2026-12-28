@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "tidal_ocean",
+  "version": "1.0.0",
+  "name": "Tidal Ocean",
+  "entrypoints": { "main": ["tidal.TidalOcean"] },
+  "depends": { "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}
