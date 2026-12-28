@@ -2,22 +2,17 @@ name: build
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: tidal_palm_fabric_26.3
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
         with:
-          distribution: temurin
           java-version: '25'
-      - uses: gradle/actions/setup-gradle@v4
+          distribution: 'microsoft'
+      - run: unzip -o tidal_ocean_project.zip
+      - run: chmod +x gradlew && ./gradlew build
+        working-directory: tidal_ocean_project
+      - uses: actions/upload-artifact@v7
         with:
-          gradle-version: '9.8.0'
-      - run: python3 gen.py
-      - run: gradle build
-      - uses: actions/upload-artifact@v4
-        with:
-          name: tidal_ocean
-          path: tidal_palm_fabric_26.3/build/libs/*.jar
+          name: jar
+          path: tidal_ocean_project/build/libs/
